@@ -48,7 +48,7 @@ While debugging the behaviour of fsnotify, we found out that the underlying syst
 * [fileTailer_linux.go](https://github.com/fstab/grok_exporter/blob/master/tailer/fileTailer_linux.go) is the Linux implementation using the [inotify](http://man7.org/linux/man-pages/man7/inotify.7.html) call.
 * [fileTailer_windows.go](https://github.com/fstab/grok_exporter/blob/master/tailer/fileTailer_windows.go) is the Windows implementation using Windows system calls that are fortunately wrapped by the nice [winfsnotify](https://go.googlesource.com/exp/+/master/winfsnotify/winfsnotify.go) library.
 
-`grok_exporter` uses Option 3.
+`grok_exporter` implements Option 3.
 
 ## Summary
 
