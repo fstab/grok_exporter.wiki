@@ -45,11 +45,11 @@ BTW: [mtail](https://github.com/google/mtail) doesn't really have these problems
 While debugging the behaviour of fsnotify, we found out that the underlying system calls are actually not as hard as it sounds, especially as we only want to watch a single file. So the current implementation has one file tailer for each operating system:
 
 * [fileTailer.go](https://github.com/fstab/grok_exporter/blob/master/tailer/fileTailer.go) is the BSD / macOS implementation and using [kqueue](https://www.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2) system call.
-* [fileTailer_linux.go](https://github.com/fstab/grok_exporter/blob/master/tailer/fileTailer_linux.go) is the Linux implementation using the (inotify)[http://man7.org/linux/man-pages/man7/inotify.7.html] call.
+* [fileTailer_linux.go](https://github.com/fstab/grok_exporter/blob/master/tailer/fileTailer_linux.go) is the Linux implementation using the [inotify](http://man7.org/linux/man-pages/man7/inotify.7.html) call.
 * [fileTailer_windows.go](https://github.com/fstab/grok_exporter/blob/master/tailer/fileTailer_windows.go) is the Windows implementation using Windows system calls that are fortunately wrapped by the nice [winfsnotify](https://go.googlesource.com/exp/+/master/winfsnotify/winfsnotify.go) library.
 
 `grok_exporter` uses Option 3.
 
 ## Summary
 
-Implementing `tail -f` is a lot harder than I thought, and if you want to do it correctly, you need to implement it in an operating system specific way.
+Implementing `tail -f` is a lot harder than it seems, and if you want to do it correctly, you need to implement it in an operating system specific way.
