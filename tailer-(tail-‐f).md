@@ -1,4 +1,4 @@
-One of the basic components of `grok_exporter` is a file tailer, which is something like `tail -f`, except that it can also deal with `logrotate`. It took a while to get this right, so I would like to share my findings here:
+One of the basic components of `grok_exporter` is a file tailer, which is something like `tail -f`, except that it can also deal with `logrotate`. It took a while to get this right, so I would like to share my findings here.
 
 ###Logrotate
 
