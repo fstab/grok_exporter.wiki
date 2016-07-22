@@ -20,7 +20,7 @@ echo 'next log line' >> logfile
 
 ### Option 1: Polling
 
-One option to implement a logrotate-aware file tailer is to continuously poll for new loglines written. This is what [filebeat](https://www.elastic.co/products/beats/filebeat) does. Filebeat's polling interval is configurable with the [backoff](https://www.elastic.co/guide/en/beats/filebeat/current/configuration-filebeat-options.html#_backoff) and [max_backoff](https://www.elastic.co/guide/en/beats/filebeat/current/configuration-filebeat-options.html#_max_backoff) configuration options.
+One option to implement a logrotate-aware file tailer is to continuously poll for new loglines. This is what [filebeat](https://www.elastic.co/products/beats/filebeat) does. Filebeat's polling interval is configurable with the [backoff](https://www.elastic.co/guide/en/beats/filebeat/current/configuration-filebeat-options.html#_backoff) and [max_backoff](https://www.elastic.co/guide/en/beats/filebeat/current/configuration-filebeat-options.html#_max_backoff) configuration options.
 
 However, if a line is written and the logfile is rotated before the next polling, the line will be lost.
 
