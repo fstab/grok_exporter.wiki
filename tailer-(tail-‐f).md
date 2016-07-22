@@ -33,7 +33,7 @@ All operating systems provide some way for programs to subscribe to file system 
 However, it turns out that the sequence of events provided by fsnotify is not independent of the operating system when it comes to corner cases:
 
 * When logrotate does something like `mv logfile logfile.1 && echo 'next log line' > logfile`, the WRITE event may be lost on BSD operating systems (this is due to a race-condition in the way kqueue is used to simulate recursive directory watches).
-* When logrotate truncates a file instead of removing it, the truncation results in different events on different operating systems.
+* When logrotate truncates a file instead of removing it, the truncation results in different fsnotify events on different operating systems.
 * Some underlying implementations keep the logfile open when monitoring the file. However, we cannot use the open file handles, because other underlying implementations don't keep open files. As a result, we open the watched logfile twice on some operating systems (like BSD), which works, but is not nice.
 
 Eventually, we figured that interpreting the fsnotify events correctly for each operating system is about as hard as to go with Option 3. Therefore, `grok_exporter` does not use fsnotify.
