@@ -28,7 +28,7 @@ However, if a line is written and the logfile is rotated before the next polling
 
 All operating systems provide some way for programs to subscribe to file system events. Using file system events, we can avoid unnecessary polling, and we can be sure sure that we don't miss anything if `logrotate` runs immediately after a line has been logged.
 
-[fsnotify](https://github.com/fsnotify/fsnotify) is a Go library providing a unified event API across the most important operating systems. This is what [mtail](https://github.com/google/mtail) uses.
+[fsnotify](https://github.com/fsnotify/fsnotify) is a Go library providing a unified event API across the most common operating systems (Linux, BSD, Windows). This is what [mtail](https://github.com/google/mtail) uses.
 
 However, it turns out that the sequence of events provided by fsnotify is not independent of the operating system when it comes to corner cases:
 
