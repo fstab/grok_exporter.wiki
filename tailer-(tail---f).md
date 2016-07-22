@@ -34,7 +34,7 @@ However, it turns out that the sequence of events provided by fsnotify is not in
 
 * When logrotate does something like `mv logfile logfile.1 && echo 'next log line' > logfile`, the WRITE event may be lost on BSD operating systems (this is due to a limitation in the way kqueue is used to simulate recursive directory watches).
 * When logrotate truncates a file instead of removing it, the truncation results in different events on different operating systems.
-* Some underlying implementations keep the logfile open when monitoring the file. However, we cannot use the open file in an OS independent way, because other underlying implementations don't keep open files. As a result, we open the observed file twice on some operating systems (like BSD), which works, but is not nice.
+* Some underlying implementations keep the logfile open when monitoring the file. However, we cannot use the open files, because other underlying implementations don't keep open files. As a result, we open the watched logfile twice on some operating systems (like BSD), which works, but is not nice.
 
 Eventually, we figured that using fsnotify correctly is about as hard as to go with Option 3.
 
