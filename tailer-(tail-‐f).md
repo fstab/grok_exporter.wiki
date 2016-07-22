@@ -36,7 +36,7 @@ However, it turns out that the sequence of events provided by fsnotify is not in
 * When logrotate truncates a file instead of removing it, the truncation results in different events on different operating systems.
 * Some underlying implementations keep the logfile open when monitoring the file. However, we cannot use the open file handles, because other underlying implementations don't keep open files. As a result, we open the watched logfile twice on some operating systems (like BSD), which works, but is not nice.
 
-Eventually, we figured that interpreting the fsnotify events correctly for each operating system is about as hard as to go with Option 3.
+Eventually, we figured that interpreting the fsnotify events correctly for each operating system is about as hard as to go with Option 3. Therefore, `grok_exporter` does not use fsnotify.
 
 BTW: [mtail](https://github.com/google/mtail) doesn't really have these problems, because its focus is on Linux only.
 
