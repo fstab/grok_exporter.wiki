@@ -38,7 +38,7 @@ However, it turns out that the sequence of events provided by fsnotify is not in
 
 After a lot of debugging, we figured that interpreting the fsnotify events correctly for each operating system is about as hard as to go with Option 3. Therefore, `grok_exporter` does not use fsnotify.
 
-BTW: [mtail](https://github.com/google/mtail) doesn't really have these problems, because its focus is on Linux only.
+BTW: [mtail](https://github.com/google/mtail) seems to have its focus on Linux, in which case it doesn't really have these problems.
 
 ### Option 3: Operating System Specific File System Watchers
 
